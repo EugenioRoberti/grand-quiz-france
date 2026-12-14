@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07142f">
+  <title>Le Grand Quiz de France</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header>
+    <button id="logo" class="brand" aria-label="Torna all'inizio"><span>★</span><b>Le Grand Quiz</b></button>
+    <div class="header-actions">
+      <button id="voiceBtn" aria-pressed="true">🗣 <span>Voce on</span></button>
+      <button id="musicBtn">♫ <span>Musica</span></button>
+      <button id="fullBtn">⛶ <span>Schermo intero</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen home active" data-screen="home">
+      <div class="moving-lights" aria-hidden="true"></div>
+      <div class="home-copy">
+        <span class="eyebrow">OPEN DAY · QUIZ SHOW</span>
+        <h1>Le Grand<br><em>Quiz de France</em></h1>
+        <p>Entra nello studio, gira la ruota e scopri la Francia. Non serve conoscere il francese: imparerai giocando!</p>
+        <button id="enterBtn" class="primary big">Entra nello studio →</button>
+        <small>5 categorie · 15 domande · 3 aiuti · Super finale</small>
+      </div>
+      <img class="home-presenter" src="assets/presenter.webp" alt="Camille, giovane presentatrice del quiz">
+      <div class="live-pill"><i></i> IN DIRETTA DA PARIGI</div>
+    </section>
+
+    <section class="screen welcome" data-screen="welcome">
+      <div class="welcome-card">
+        <img src="assets/presenter.webp" alt="Camille, la presentatrice">
+        <div>
+          <span class="eyebrow">BONJOUR! SONO CAMILLE</span>
+          <h2>Pronto a giocare?</h2>
+          <p>Scrivi il tuo nome e scegli il colore della tua squadra.</p>
+          <label>Nome del concorrente
+            <input id="playerName" maxlength="18" autocomplete="name" placeholder="Scrivi il tuo nome">
+          </label>
+          <fieldset>
+            <legend>Colore della squadra</legend>
+            <div class="team-colors">
+              <button class="team-color selected" data-color="#2e7df6" style="--c:#2e7df6" aria-label="Squadra blu"></button>
+              <button class="team-color" data-color="#ef405f" style="--c:#ef405f" aria-label="Squadra rossa"></button>
+              <button class="team-color" data-color="#8d5cf6" style="--c:#8d5cf6" aria-label="Squadra viola"></button>
+              <button class="team-color" data-color="#19b881" style="--c:#19b881" aria-label="Squadra verde"></button>
+            </div>
+          </fieldset>
+          <button id="startBtn" class="primary" disabled>Accendi le luci! ✦</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen game" data-screen="game">
+      <div class="studio-overlay"></div>
+      <div class="scorebar">
+        <div class="contestant"><span id="teamDot"></span><b id="playerLabel">Concorrente</b></div>
+        <div class="round-label"><small>CATEGORIA</small><b id="categoryLabel">—</b></div>
+        <div class="score"><small>PUNTI</small><strong id="scoreValue">0</strong><span>★</span></div>
+      </div>
+
+      <div id="wheelStage" class="wheel-stage">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">▼</div>
+          <div id="wheel" class="wheel">
+            <span class="wheel-center">GIRA!</span>
+          </div>
+        </div>
+        <div class="wheel-copy">
+          <span class="eyebrow">MANCHE <b id="roundNumber">1</b> DI 5</span>
+          <h2 id="wheelTitle">Scopri la categoria</h2>
+          <p>La ruota sceglierà la prossima sfida.</p>
+          <button id="spinBtn" class="primary big">Gira la ruota</button>
+        </div>
+      </div>
+
+      <div id="quizStage" class="quiz-stage hidden">
+        <div class="presenter-mini">
+          <img src="assets/presenter.webp" alt="Camille">
+          <div id="camilleBubble">Osserva bene e scegli una risposta.</div>
+        </div>
+        <article class="question-card">
+          <div class="question-meta"><span id="questionNumber">DOMANDA 1 DI 3</span><div id="progressDots"></div></div>
+          <div id="questionVisual" class="question-visual"></div>
+          <h2 id="questionText"></h2>
+          <p id="questionHint"></p>
+          <div id="answers" class="answers"></div>
+          <div id="feedback" aria-live="polite"></div>
+        </article>
+        <aside class="lifelines" aria-label="Aiuti">
+          <button id="halfHelp"><b>50:50</b><span>Elimina</span></button>
+          <button id="camilleHelp"><b>👧🏻</b><span>Camille</span></button>
+          <button id="audienceHelp"><b>👥</b><span>Pubblico</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen finale" data-screen="finale">
+      <div class="final-question">
+        <span class="eyebrow">SUPER FINALE</span>
+        <h2>Per conquistare la coppa…</h2>
+        <p>Come si dice “buongiorno” in francese?</p>
+        <div class="final-answers">
+          <button data-final="0">Merci</button>
+          <button data-final="1">Bonjour</button>
+          <button data-final="2">Au revoir</button>
+        </div>
+        <div id="finalFeedback"></div>
+      </div>
+    </section>
+
+    <section class="screen victory" data-screen="victory">
+      <div id="confetti" aria-hidden="true"></div>
+      <div class="victory-glow"></div>
+      <div class="victory-content">
+        <span class="eyebrow">CHAMPION DU GRAND QUIZ</span>
+        <h2>BRAVO, <span id="winnerName"></span>!</h2>
+        <div class="trophy">🏆</div>
+        <p>Hai completato il tuo primo viaggio nella lingua francese.</p>
+        <div class="final-score"><span>PUNTEGGIO</span><strong id="finalScore">0</strong><b>/ 1500</b></div>
+        <div class="victory-actions">
+          <div class="qr-box"><img id="qrCode" alt="QR code del diploma"><span>Inquadra e scarica<br>il tuo diploma</span></div>
+          <button id="downloadBtn" class="primary">⬇ Scarica il diploma</button>
+          <button id="restartBtn">↻ Gioca ancora</button>
+        </div>
+      </div>
+      <canvas id="diploma" width="1400" height="900" aria-label="Diploma personalizzato"></canvas>
+    </section>
+  </main>
+
+  <div id="audienceModal" class="modal" aria-hidden="true">
+    <div class="modal-card"><span class="eyebrow">IL PUBBLICO HA VOTATO</span><div id="audienceBars"></div><button id="closeAudience" class="primary">Grazie, pubblico!</button></div>
+  </div>
+  <div id="voiceAvatar" aria-live="polite"><img src="assets/presenter.webp" alt="Camille"><span>Camille ti parla…</span></div>
+  <div id="toast" aria-live="polite"></div>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
