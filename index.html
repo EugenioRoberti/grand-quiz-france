@@ -7,7 +7,7 @@
   <title>Chi vuol diventare Campione di Francia?</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header>
@@ -93,8 +93,9 @@
     </section>
   </main>
   <div id="confirmModal" class="modal" aria-hidden="true"><div class="modal-card confirm-card"><span class="eyebrow">MOMENTO DECISIVO</span><h2>È la tua risposta definitiva?</h2><p class="light-it">La accendiamo?</p><div id="chosenAnswer" class="chosen-answer"></div><div class="modal-actions"><button id="changeAnswer">Cambio risposta</button><button id="lockAnswer" class="primary">Sì, accendiamola!</button></div></div></div>
+  <div id="transitionModal" class="modal transition-modal" aria-hidden="true"><div class="modal-card transition-card"><span class="eyebrow">PROSSIMA DOMANDA</span><div class="transition-orb" aria-hidden="true">★</div><h2 id="transitionTitle">Ottimo!</h2><p id="transitionPhrase"></p><div class="transition-progress" aria-hidden="true"><i></i></div></div></div>
   <div id="audienceModal" class="modal" aria-hidden="true"><div class="modal-card"><span class="eyebrow">IL PUBBLICO HA VOTATO</span><h2>Risultati in studio</h2><div id="audienceBars"></div><button id="closeAudience" class="primary">Torno alla domanda</button></div></div>
   <div id="voiceAvatar" aria-live="polite"><img src="assets/presenter.webp" alt="Camille"><span>Camille ti parla…</span></div><div id="toast" aria-live="polite"></div>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
